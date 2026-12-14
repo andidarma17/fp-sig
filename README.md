@@ -9,7 +9,7 @@ Versi rapi dari ekspor qgis2web (OpenLayers 10) milik Indira. Ukurannya sekitar 
 | **Peta tematik** (pilih satu) | Perubahan 2018–2026 (3 kategori), Tutupan lahan 2018, Tutupan lahan 2026, Potensi perluasan permukiman, atau tidak ada. Ada pengatur transparansi. |
 | **Kapanewon** | Batas saja, koroplet konversi ke permukiman (% luas kapanewon), atau koroplet kenaikan permukiman (poin persen). Kelas natural breaks (Jenks), 5 kelas, warna satu hue. |
 | **Koridor tol** | Trase tol dan ring jarak 0–1, 1–2, 2–3 km. |
-| **Peta dasar** | CARTO Positron, CARTO Voyager, citra satelit Esri. Semuanya bisa dimuat tanpa *Referer*, jadi juga jalan saat `index.html` dibuka langsung dari folder. |
+| **Peta dasar** | OpenStreetMap (standar) dan citra satelit Esri, keduanya tanpa API key. Server OSM mensyaratkan *Referer*, jadi tile OSM tampil saat dibuka dari GitHub Pages atau server lokal, tetapi tidak saat `index.html` dibuka langsung sebagai file; untuk itu pilih citra Esri. |
 | **Popup** (klik peta) | Kelas raster di titik itu, statistik kapanewon (luas, % permukiman 2018/2026, kenaikan dalam poin persen, konversi ha dan %), dan ring tol. |
 | **Tab Grafik** (Plotly) | Konversi per kapanewon (klik batang untuk zoom ke kapanewon itu), permukiman 2018 → 2026 per kapanewon, luas tutupan lahan, konversi menurut jarak dari tol, matriks transisi, dan luas per kelas potensi. |
 | **Tab Tentang** | Sumber data, metode singkat, dan atribusi. |

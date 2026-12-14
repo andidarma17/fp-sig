@@ -34,10 +34,8 @@
   };
   var SEQ = ['#f1eef6', '#d7b5d8', '#df65b0', '#dd1c77', '#980043'];
   var BASEMAPS = {
-    positron: { label: 'CARTO Positron (terang)', url: 'https://{a-d}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
-      attr: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>' },
-    voyager: { label: 'CARTO Voyager (jalan)', url: 'https://{a-d}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
-      attr: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>' },
+    osm: { label: 'OpenStreetMap', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attr: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' },
     esri: { label: 'Citra satelit (Esri)', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
       attr: 'Tiles © Esri; Esri, Maxar, Earthstar Geographics' }
   };
@@ -79,7 +77,7 @@
   var baseLayer = new ol.layer.Tile({ source: null, zIndex: 0 });
   function setBasemap(key) {
     var b = BASEMAPS[key];
-    baseLayer.setSource(new ol.source.XYZ({ url: b.url, attributions: b.attr, maxZoom: 19, crossOrigin: 'anonymous' }));
+    baseLayer.setSource(new ol.source.XYZ({ url: b.url, attributions: b.attr, maxZoom: 19 }));
   }
 
   var rasterLayers = {};
@@ -213,8 +211,8 @@
   var themeOpts = {}; ['perubahan', 'lulc2018', 'lulc2026', 'potensi', 'none'].forEach(function (k) { themeOpts[k] = THEMES[k]; });
   radios('thematic', 'theme', themeOpts, theme, setTheme);
   radios('kapmode', 'kap', KAP_MODES, kapMode, setKapMode);
-  radios('basemap', 'base', BASEMAPS, 'positron', setBasemap);
-  setBasemap('positron'); setTheme(theme, true); setKapMode(kapMode, true); renderRingLegend();
+  radios('basemap', 'base', BASEMAPS, 'osm', setBasemap);
+  setBasemap('osm'); setTheme(theme, true); setKapMode(kapMode, true); renderRingLegend();
 
   // ------------------------------------------------------------------ raster value lookup (data URI images are readable on file:// too)
   var pixelCache = {};
