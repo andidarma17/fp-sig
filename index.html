@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perubahan Tutupan Lahan Sleman 2018–2026 · Peta Web</title>
+  <meta name="description" content="Peta web Final Project SIG: perubahan tutupan lahan Kabupaten Sleman 2018–2026, koridor jalan tol, dan potensi perluasan permukiman.">
+  <meta name="theme-color" content="#142b45">
+  <link rel="stylesheet" href="resources/ol.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="kicker">FINAL PROJECT SIG · PERMUKIMAN &amp; PERKOTAAN</span>
+      <h1>Perubahan Tutupan Lahan Kabupaten Sleman 2018–2026</h1>
+    </div>
+    <div class="author">Indira Sekar Ningtyas · 574485</div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" id="panel">
+      <nav class="tabs" role="tablist" aria-label="Panel">
+        <button role="tab" id="tab-peta" aria-controls="pane-peta" aria-selected="true">Peta</button>
+        <button role="tab" id="tab-grafik" aria-controls="pane-grafik" aria-selected="false" tabindex="-1">Grafik</button>
+        <button role="tab" id="tab-info" aria-controls="pane-info" aria-selected="false" tabindex="-1">Tentang</button>
+      </nav>
+
+      <section class="pane" id="pane-peta" role="tabpanel" aria-labelledby="tab-peta">
+        <div class="block">
+          <h2>Peta tematik (raster)</h2>
+          <div class="choices" id="thematic"></div>
+          <label class="slider">Transparansi <input type="range" id="opacity" min="0" max="100" value="85"> <output id="opacity-out">85%</output></label>
+          <div class="legend" id="legend-raster"></div>
+        </div>
+        <div class="block">
+          <h2>Kapanewon</h2>
+          <div class="choices" id="kapmode"></div>
+          <div class="legend" id="legend-kap"></div>
+        </div>
+        <div class="block">
+          <h2>Koridor jalan tol</h2>
+          <label class="check"><input type="checkbox" id="chk-tol" checked> <span class="sw line" style="--c:#142b45"></span> Trase jalan tol</label>
+          <label class="check"><input type="checkbox" id="chk-ring"> Ring jarak dari tol</label>
+          <div class="legend" id="legend-ring"></div>
+        </div>
+        <div class="block">
+          <h2>Peta dasar</h2>
+          <div class="choices" id="basemap"></div>
+        </div>
+        <p class="hint">Klik peta untuk melihat kelas lahan dan statistik kapanewon.</p>
+      </section>
+
+      <section class="pane" id="pane-grafik" role="tabpanel" aria-labelledby="tab-grafik" hidden>
+        <figure class="chart"><figcaption>Konversi menjadi permukiman 2018–2026 per kapanewon <small>% luas kapanewon · klik batang untuk memperbesar peta</small></figcaption><div id="ch-konv"></div></figure>
+        <figure class="chart"><figcaption>Persentase permukiman per kapanewon <small>2018 → 2026</small></figcaption><div id="ch-pmk"></div></figure>
+        <figure class="chart"><figcaption>Luas tutupan lahan Kabupaten Sleman <small>ha</small></figcaption><div id="ch-lulc"></div></figure>
+        <figure class="chart"><figcaption>Konversi menjadi permukiman menurut jarak dari tol <small>% luas ring</small></figcaption><div id="ch-ring"></div></figure>
+        <figure class="chart"><figcaption>Matriks transisi 2018 → 2026 <small>ha · baris 2018, kolom 2026</small></figcaption><div id="ch-trans"></div></figure>
+        <figure class="chart"><figcaption>Luas per kelas potensi perluasan permukiman <small>ha</small></figcaption><div id="ch-pot"></div></figure>
+      </section>
+
+      <section class="pane info" id="pane-info" role="tabpanel" aria-labelledby="tab-info" hidden>
+        <h2>Tentang peta ini</h2>
+        <p>Peta web Final Project Sistem Informasi Geospasial: perubahan penggunaan dan tutupan lahan Kabupaten Sleman 2018–2026, pengaruh koridor jalan tol Yogyakarta–Solo dan Yogyakarta–Bawen, serta zona potensi perluasan permukiman.</p>
+        <h3>Data</h3>
+        <ul>
+          <li><b>LULC 2018 dan 2026:</b> klasifikasi Random Forest citra Sentinel-2 L2A (komposit Mei–Agustus) di Google Earth Engine, piksel 20 m.</li>
+          <li><b>Perubahan:</b> Post-Classification Comparison 2018 → 2026, disederhanakan menjadi tiga kategori.</li>
+          <li><b>Potensi perluasan permukiman:</b> overlay berbobot di QGIS Graphical Modeler (jarak jalan/tol 0,47; jarak permukiman 2018 0,28; lereng 0,16; tutupan lahan 0,09; CR = 0,011).</li>
+          <li><b>Batas kapanewon dan jalan:</b> Badan Informasi Geospasial; trase tol hasil digitasi.</li>
+        </ul>
+        <h3>Catatan</h3>
+        <ul>
+          <li>Statistik dihitung pada grid 20 m (1 piksel = 0,04 ha) dari lapisan yang diekspor; persentase terhadap luas valid tiap kapanewon.</li>
+          <li>Konversi = piksel yang bukan permukiman pada 2018 dan menjadi permukiman pada 2026.</li>
+        </ul>
+        <h3>Dibuat dengan</h3>
+        <p>QGIS dan qgis2web (OpenLayers 10), dikustomisasi dengan panel layer, legenda, popup, dan grafik Plotly.</p>
+        <p class="small">Peta dasar: © OpenStreetMap contributors © CARTO; Esri World Imagery (Esri, Maxar, Earthstar Geographics).</p>
+      </section>
+    </aside>
+
+    <div class="mapwrap">
+      <div id="map" aria-label="Peta"></div>
+      <div class="maptools">
+        <button id="btn-home" title="Tampilkan seluruh Sleman" aria-label="Tampilkan seluruh Sleman">⌂</button>
+        <button id="btn-panel" class="only-mobile" aria-controls="panel" aria-expanded="true">Panel</button>
+      </div>
+      <div id="popup" class="ol-popup" role="dialog" aria-live="polite">
+        <button id="popup-close" aria-label="Tutup">×</button>
+        <div id="popup-content"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="resources/ol.js"></script>
+  <script src="resources/plotly.min.js"></script>
+  <script src="layers/KapanewonBerdasarkanLuasKonversikePermukiman_3.js"></script>
+  <script src="layers/BufferJalanTol_1.js"></script>
+  <script src="layers/JalanTol_2.js"></script>
+  <script src="data/stats.js"></script>
+  <script src="data/rasters.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
